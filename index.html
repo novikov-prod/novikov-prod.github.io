@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Кирилл Новиков — Full-Stack разработчик</title>
+  <meta name="description" content="Портфолио фулл-стек разработчика Кирилла Новикова. Python, FastAPI, JavaScript, TypeScript, React, Vue, Canvas API и базы данных.">
+  <meta name="keywords" content="Кирилл Новиков, full-stack разработчик, python разработчик, fastapi, javascript, react, vue, портфолио">
+  <meta name="author" content="Кирилл Новиков">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- BACKGROUND GRID & AMBIENT CANVAS -->
+  <div class="bg-ambient">
+    <div class="bg-grid"></div>
+    <div class="bg-radial-gradient"></div>
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="header">
+    <nav class="nav-bar">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-monogram">KN</div>
+        <div class="brand-meta">
+          <span class="brand-name">Новиков Кирилл</span>
+          <span class="brand-sub">Full-Stack разработчик</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#stack">Стек</a></li>
+        <li><a href="#terminal">Консоль</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Открыт к предложениям</span>
+        </div>
+        <a href="https://t.me/" target="_blank" class="btn-nav-action" title="Telegram">
+          <span>Telegram</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION (OFFICIAL & DIRECT) -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-wrap">
+        <div class="hero-badge">
+          <span>Full-Stack разработка</span>
+        </div>
+
+        <h1 class="hero-title">
+          Новиков Кирилл.<br>
+          <span class="highlight">Разработка веб-приложений, сервисов и интерфейсов.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Занимаюсь разработкой бэкенда на Python (FastAPI) и Go, созданием производительных модулей на Rust / WebAssembly, а также удобных интерфейсов на JavaScript, TypeScript, React и Vue. Проектирую базы данных и создаю прикладные сервисы для бизнеса и производств.
+        </p>
+
+        <div class="hero-tags">
+          <span class="hero-tag">Python / FastAPI</span>
+          <span class="hero-tag">Go (базовая разработка)</span>
+          <span class="hero-tag">Rust / WebAssembly</span>
+          <span class="hero-tag">JavaScript / TypeScript</span>
+          <span class="hero-tag">React / Vue.js</span>
+          <span class="hero-tag">PostgreSQL / Docker</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <span>Смотреть проекты</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <span>Связаться</span>
+          </a>
+          <a href="https://github.com/" target="_blank" class="btn btn-outline">
+            <span>GitHub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SHOWCASE -->
+  <section class="section" id="projects">
+    <div class="container">
+      
+      <div class="section-head">
+        <div class="section-label">Проекты</div>
+        <h2 class="section-title">Коммерческие и прикладные разработки</h2>
+        <p class="section-desc">
+          Действующие веб-сервисы, производственные порталы и бэкенд-системы.
+        </p>
+      </div>
+
+      <div class="projects-container">
+
+        <!-- FEATURED PROJECT: Industrial 2D Nesting & CAD Engine -->
+        <div class="featured-project">
+          
+          <!-- Left: Clean Live Canvas Simulation with Remnant Sheet -->
+          <div class="project-demo-pane">
+            <div class="demo-toolbar">
+              <span class="demo-title">
+                <span class="status-dot"></span>
+                <span>СИМУЛЯТОР РАСКЛАДКИ ДЕТАЛЕЙ (2D NESTING)</span>
+              </span>
+              <div class="demo-actions">
+                <button class="btn-demo-ctrl" id="btnRunNest">⚡ Оптимизировать</button>
+                <button class="btn-demo-ctrl" id="btnResetChaos">↩ Исходный хаос</button>
+                <button class="btn-demo-ctrl active-green" id="btnToggleRemnant">🟩 Остаток: ВКЛ</button>
+              </div>
+            </div>
+
+            <!-- Dynamic State Banner -->
+            <div class="nesting-banner banner-chaos" id="nestingBanner">
+              <span>🔴 <strong>Исходное состояние:</strong> Хаотичный разброс деталей • Лист изрезан • К.И.М. 46.8%</span>
+              <span style="color: #f87171;">Деловой остаток: 0.0 м²</span>
+            </div>
+
+            <div class="canvas-viewport">
+              <canvas id="nestingCanvas"></canvas>
+            </div>
+
+            <div class="demo-metrics">
+              <div class="metric-item">
+                <span class="m-label">Коэффициент раскроя</span>
+                <span class="m-value warn" id="statUtilization">46.8%</span>
+              </div>
+              <div class="metric-item">
+                <span class="m-label">Деталей в листе</span>
+                <span class="m-value" id="statParts">26 шт</span>
+              </div>
+              <div class="metric-item">
+                <span class="m-label">Время расчёта</span>
+                <span class="m-value" id="statTime">—</span>
+              </div>
+              <div class="metric-item">
+                <span class="m-label">Экономия металла</span>
+                <span class="m-value" id="statCutSaving">0.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Project Tech Description -->
+          <div class="project-info-pane">
+            <div>
+              <div class="project-type-tag">Веб-приложение / САПР инструмент</div>
+              <h3 class="project-title">Сервис автоматического раскроя листового металла (2D Nesting)</h3>
+              <p class="project-desc">
+                Веб-приложение для оптимизации раскроя листового металла на станках лазерной резки. Программа плотно компонует детали стык-в-стык, объединяет линии реза и оставляет ровный деловой остаток для склада. Алгоритмы раскроя выполняются локально в браузере с помощью модуля на Rust (WebAssembly) без отправки конфиденциальных чертежей на сторонние серверы.
+              </p>
+
+              <ul class="project-bullets">
+                <li>
+                  <span class="bullet-icon">✓</span>
+                  <span><strong>Плотная укладка деталей:</strong> Алгоритм компонует детали стык-в-стык и вкладывает мелкие детали в вырезы более крупных, снижая расход металла.</span>
+                </li>
+                <li>
+                  <span class="bullet-icon">✓</span>
+                  <span><strong>Сохранение делового остатка:</strong> Детали прижимаются к одной стороне листа, оставляя целый кондиционный кусок металла для других заказов.</span>
+                </li>
+                <li>
+                  <span class="bullet-icon">✓</span>
+                  <span><strong>Локальные вычисления в браузере:</strong> Чертежи DXF и расчёт полигонов обрабатываются прямо на устройстве пользователя с помощью модуля на Rust (WebAssembly).</span>
+                </li>
+                <li>
+                  <span class="bullet-icon">✓</span>
+                  <span><strong>Серверная часть на FastAPI:</strong> Сервер лицензирования, привязка лицензии к параметрам компьютера, защита от повторного использования ключа и отправка данных на email.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="project-tech-row">
+              <span class="tech-pill">Rust / WebAssembly</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">FastAPI</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Canvas 2D</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill live-tag">Разработка</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SECONDARY REAL PROJECTS GRID -->
+        <div class="projects-grid">
+
+          <!-- Project 1: YuppSite Production CAD Calculator & Portal -->
+          <div class="project-card">
+            <div class="card-top">
+              <div class="card-header-row">
+                <span class="card-type">Коммерческий сайт / Онлайн-сервис</span>
+                <span class="card-badge green">🟢 В продакшене • Приносит заказы</span>
+              </div>
+              <h4 class="card-title">Производственный сайт и калькулятор лазерной резки</h4>
+              <p class="card-desc">
+                Действующий сайт производственного предприятия, который принимает заказы от клиентов. Включает онлайн-калькулятор стоимости лазерной резки: автоматически рассчитывает длину реза по чертежам DXF, количество врезок сопла, расход газов (кислород/азот) и вес металла (сталь Ст3, 09Г2С, нержавейка, медь, алюминий). Также содержит каталог продукции, формы заявок и анимации на GSAP.
+              </p>
+            </div>
+            <div class="card-bottom">
+              <div class="project-tech-row">
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">Canvas / SVG</span>
+                <span class="tech-pill">GSAP</span>
+                <span class="tech-pill">HTML / CSS</span>
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill live-tag">Production</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: pohtml Web3 TON TMA -->
+          <div class="project-card">
+            <div class="card-top">
+              <div class="card-header-row">
+                <span class="card-type">Telegram Mini App / Web3</span>
+                <span class="card-badge green">Docker / Bun</span>
+              </div>
+              <h4 class="card-title">Telegram Mini App с реферальной системой на TON</h4>
+              <p class="card-desc">
+                Веб-приложение внутри Telegram с подключением криптокошельков через TON Connect. Включает многоуровневую реферальную систему, сервер на Bun.js, базу данных PostgreSQL и Telegram-бота на Python для уведомлений и взаимодействия с пользователями.
+              </p>
+            </div>
+            <div class="card-bottom">
+              <div class="project-tech-row">
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">@tonconnect/ui</span>
+                <span class="tech-pill">Bun.js</span>
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">PostgreSQL</span>
+                <span class="tech-pill">Docker</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: CyberVault Hardware Licensing -->
+          <div class="project-card">
+            <div class="card-top">
+              <div class="card-header-row">
+                <span class="card-type">Бэкенд / Безопасность</span>
+                <span class="card-badge">Бэкенд сервис</span>
+              </div>
+              <h4 class="card-title">Сервер лицензирования с привязкой к оборудованию</h4>
+              <p class="card-desc">
+                Сервер выдачи и проверки лицензий на Python и FastAPI. Привязывает лицензионный ключ к параметрам компьютера (CPU ID, BIOS), защищает API от перебора запросов через rate limiting и автоматически отправляет данные доступа на email.
+              </p>
+            </div>
+            <div class="card-bottom">
+              <div class="project-tech-row">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">FastAPI</span>
+                <span class="tech-pill">SQLite</span>
+                <span class="tech-pill">SlowAPI</span>
+                <span class="tech-pill">SMTP Mailer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Open Slot -->
+          <div class="project-card card-slot" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+            <div style="font-size: 1.8rem; margin-bottom: 8px;">✨</div>
+            <div class="slot-headline">+ Место под следующий проект</div>
+            <p class="slot-sub">
+              Слот для добавления новых коммерческих релизов. Нажмите, чтобы обсудить задачу.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section" id="stack">
+    <div class="container">
+      
+      <div class="section-head">
+        <div class="section-label">Навыки</div>
+        <h2 class="section-title">Стек технологий</h2>
+        <p class="section-desc">
+          Инструменты и технологии, с которыми работаю в коммерческой разработке.
+        </p>
+      </div>
+
+      <div class="stack-grid">
+        
+        <div class="stack-box">
+          <div class="stack-category">
+            <span>⚙️</span>
+            <span>Бэкенд и серверная логика</span>
+          </div>
+          <div class="stack-list">
+            <span class="stack-item core">Python</span>
+            <span class="stack-item core">FastAPI</span>
+            <span class="stack-item core">Go (Golang)</span>
+            <span class="stack-item">Asyncio</span>
+            <span class="stack-item">Django</span>
+            <span class="stack-item">REST API</span>
+            <span class="stack-item">WebSockets</span>
+            <span class="stack-item">Bun.js / Node</span>
+          </div>
+        </div>
+
+        <div class="stack-box">
+          <div class="stack-category">
+            <span>⚛️</span>
+            <span>Фронтенд разработка</span>
+          </div>
+          <div class="stack-list">
+            <span class="stack-item core">JavaScript</span>
+            <span class="stack-item core">TypeScript</span>
+            <span class="stack-item core">React</span>
+            <span class="stack-item">Vue.js</span>
+            <span class="stack-item">Canvas 2D API</span>
+            <span class="stack-item">HTML5 / CSS3</span>
+            <span class="stack-item">GSAP</span>
+          </div>
+        </div>
+
+        <div class="stack-box">
+          <div class="stack-category">
+            <span>🦀</span>
+            <span>Системные модули и вычисления</span>
+          </div>
+          <div class="stack-list">
+            <span class="stack-item core">Rust</span>
+            <span class="stack-item core">WebAssembly (WASM)</span>
+            <span class="stack-item">wasm-bindgen</span>
+            <span class="stack-item">Алгоритмы оптимизации</span>
+            <span class="stack-item">Геометрия 2D (NFP)</span>
+            <span class="stack-item">Парсинг DXF</span>
+          </div>
+        </div>
+
+        <div class="stack-box">
+          <div class="stack-category">
+            <span>🛠️</span>
+            <span>Базы данных и инфраструктура</span>
+          </div>
+          <div class="stack-list">
+            <span class="stack-item core">PostgreSQL</span>
+            <span class="stack-item core">Docker</span>
+            <span class="stack-item core">Git</span>
+            <span class="stack-item">SQLite</span>
+            <span class="stack-item">Redis</span>
+            <span class="stack-item">Linux</span>
+            <span class="stack-item">Nginx</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEVELOPER CLI TERMINAL -->
+  <section class="section" id="terminal">
+    <div class="container">
+      
+      <div class="section-head">
+        <div class="section-label">Консоль</div>
+        <h2 class="section-title">Интерактивный терминал</h2>
+        <p class="section-desc">
+          Краткая информация о проектах, навыках и контактах через командную строку.
+        </p>
+      </div>
+
+      <div class="terminal-window" id="terminalWidget">
+        <div class="terminal-topbar">
+          <div class="terminal-dots">
+            <span class="tdot red"></span>
+            <span class="tdot yellow"></span>
+            <span class="tdot green"></span>
+          </div>
+          <span class="terminal-caption">novikov@dev:~ (bash)</span>
+          <span style="font-size: 0.72rem; color: var(--accent-cyan);">xterm-256color</span>
+        </div>
+
+        <div class="terminal-chips">
+          <button class="tchip" data-cmd="help">help</button>
+          <button class="tchip" data-cmd="projects">projects</button>
+          <button class="tchip" data-cmd="skills">skills</button>
+          <button class="tchip" data-cmd="cad">cad</button>
+          <button class="tchip" data-cmd="contact">contact</button>
+          <button class="tchip" data-cmd="clear">clear</button>
+        </div>
+
+        <div class="terminal-body"></div>
+
+        <div class="terminal-input-row">
+          <span class="tprompt">visitor@novikov-dev:~$</span>
+          <input type="text" class="tinput terminal-input" placeholder="Введите команду (например: projects, skills, help)..." autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT CARD -->
+  <section class="section" id="contact">
+    <div class="container">
+      
+      <div class="contact-card">
+        
+        <!-- Left: Direct Channels -->
+        <div class="contact-left">
+          <div class="section-label">СВЯЗЬ</div>
+          <h3>Связаться со мной</h3>
+          <p>
+            Если вам нужен разработчик для проекта, сайта или сервиса — напишите в Telegram или на почту.
+          </p>
+
+          <div class="contact-channels">
+            
+            <!-- Telegram -->
+            <div class="channel-item">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </div>
+                <div>
+                  <div class="channel-name">Telegram</div>
+                  <div class="channel-val">Быстрый ответ</div>
+                </div>
+              </div>
+              <button type="button" class="btn-copy" data-copy="novikov_dev" data-msg="Telegram скопирован!">Копировать</button>
+            </div>
+
+            <!-- Email -->
+            <div class="channel-item">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div class="channel-name">Email</div>
+                  <div class="channel-val">novikov.kirill.dev@gmail.com</div>
+                </div>
+              </div>
+              <button type="button" class="btn-copy" data-copy="novikov.kirill.dev@gmail.com" data-msg="Email скопирован!">Копировать</button>
+            </div>
+
+            <!-- GitHub -->
+            <a href="https://github.com/" target="_blank" class="channel-item">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </div>
+                <div>
+                  <div class="channel-name">GitHub Профиль</div>
+                  <div class="channel-val">Репозитории и код</div>
+                </div>
+              </div>
+              <span style="font-size: 0.78rem; color: var(--accent-cyan);">Открыть ↗</span>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Right: Clean Contact Form -->
+        <form class="contact-form" id="contactForm">
+          <div class="field-wrap">
+            <label class="field-label" for="contactName">Ваше имя / Компания</label>
+            <input type="text" id="contactName" class="field-input" placeholder="Например: Александр" required>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="contactChannel">Telegram или Email для связи</label>
+            <input type="text" id="contactChannel" class="field-input" placeholder="@username или name@company.com" required>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="contactMsg">Кратко о задаче или проекте</label>
+            <textarea id="contactMsg" class="field-textarea" placeholder="Опишите задачу или проект..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 14px 20px;">
+            <span>Отправить сообщение</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>Новиков Кирилл // Full-Stack разработчик</div>
+      <div>© 2026</div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/sound.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
